@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="EFECTO JLNS S.A. – Suministros integrales para instituciones públicas y privadas: colegios, alcaldías, entes de gobierno y empresas. Oficina, alimentos, logística y más." />
+  <meta name="keywords" content="suministros institucionales, suministros de oficina, suministros colegios, alcaldías, gobierno, logística, EFECTO JLNS" />
+  <meta property="og:title" content="EFECTO JLNS S.A. – Suministros Institucionales" />
+  <meta property="og:description" content="Cubrimos todas las necesidades de suministros para instituciones públicas y privadas." />
+  <title>EFECTO JLNS S.A. – Suministros Institucionales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:       #0d1b3e;
+      --navy-mid:   #132552;
+      --blue:       #1a3a8a;
+      --blue-light: #2557c7;
+      --gold:       #e8a020;
+      --gold-light: #f5bc4a;
+      --gold-pale:  #fff3d6;
+      --white:      #ffffff;
+      --gray-50:    #f8fafc;
+      --gray-100:   #f1f5f9;
+      --gray-200:   #e2e8f0;
+      --gray-600:   #475569;
+      --gray-800:   #1e293b;
+      --shadow-sm:  0 2px 8px rgba(13,27,62,.12);
+      --shadow-md:  0 8px 32px rgba(13,27,62,.18);
+      --shadow-lg:  0 20px 60px rgba(13,27,62,.25);
+      --radius:     14px;
+      --transition: .35s cubic-bezier(.4,0,.2,1);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--gray-800); overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* NAV */
+    #navbar {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+      padding: 0 48px;
+      background: rgba(13,27,62,.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(232,160,32,.2);
+      transition: var(--transition);
+    }
+    .nav-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 74px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .nav-logo img { height: 52px; width: auto; border-radius: 8px; object-fit: contain; transition: transform var(--transition); }
+    .nav-logo:hover img { transform: scale(1.06); }
+    .nav-logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .nav-logo-name { font-family: 'Outfit', sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--white); letter-spacing: .04em; }
+    .nav-logo-tagline { font-size: .65rem; font-weight: 400; color: var(--gold-light); letter-spacing: .12em; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 8px; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,.82); text-decoration: none; font-size: .9rem; font-weight: 500; padding: 8px 16px; border-radius: 8px; transition: var(--transition); position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: 4px; left: 50%; right: 50%; height: 2px; background: var(--gold); transition: var(--transition); border-radius: 2px; }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { left: 16px; right: 16px; }
+    .nav-cta { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy) !important; font-weight: 700 !important; padding: 10px 24px !important; border-radius: 50px !important; box-shadow: 0 4px 16px rgba(232,160,32,.35); }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,160,32,.5) !important; }
+    .nav-cta::after { display: none !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; background: none; border: none; }
+    .hamburger span { display: block; width: 26px; height: 2px; background: var(--white); border-radius: 2px; transition: var(--transition); }
+
+    /* HERO */
+    #hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--navy); }
+    .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(37,87,199,.35) 0%, transparent 70%), radial-gradient(ellipse 50% 50% at 10% 80%, rgba(232,160,32,.15) 0%, transparent 60%), linear-gradient(160deg, #0d1b3e 0%, #132552 50%, #0a1628 100%); }
+    .orb { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .18; animation: floatOrb 8s ease-in-out infinite; }
+    .orb-1 { width: 400px; height: 400px; background: var(--blue-light); top: -10%; left: -5%; animation-delay: 0s; }
+    .orb-2 { width: 300px; height: 300px; background: var(--gold); bottom: 10%; right: 5%; animation-delay: 3s; }
+    .orb-3 { width: 200px; height: 200px; background: var(--blue-light); top: 60%; left: 40%; animation-delay: 1.5s; }
+    @keyframes floatOrb { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-30px) scale(1.08); } }
+    .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px); background-size: 60px 60px; }
+    .hero-content { position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; padding: 120px 48px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .hero-text { animation: fadeInLeft .9s ease both; }
+    @keyframes fadeInLeft { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: translateX(0); } }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(232,160,32,.15); border: 1px solid rgba(232,160,32,.35); color: var(--gold-light); font-size: .78rem; font-weight: 600; padding: 6px 16px; border-radius: 50px; margin-bottom: 24px; text-transform: uppercase; letter-spacing: .1em; }
+    .hero-title { font-family: 'Outfit', sans-serif; font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 900; color: var(--white); line-height: 1.08; margin-bottom: 24px; }
+    .hero-title .highlight { background: linear-gradient(135deg, var(--gold), var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-desc { font-size: 1.05rem; color: rgba(255,255,255,.72); line-height: 1.75; max-width: 500px; margin-bottom: 40px; }
+    .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy); font-weight: 700; font-size: 1rem; padding: 14px 32px; border-radius: 50px; text-decoration: none; transition: var(--transition); box-shadow: 0 6px 24px rgba(232,160,32,.4); }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(232,160,32,.55); }
+    .btn-secondary { display: inline-flex; align-items: center; gap: 10px; background: transparent; border: 2px solid rgba(255,255,255,.3); color: var(--white); font-weight: 600; font-size: 1rem; padding: 13px 30px; border-radius: 50px; text-decoration: none; transition: var(--transition); }
+    .btn-secondary:hover { border-color: var(--white); background: rgba(255,255,255,.08); transform: translateY(-3px); }
+    .hero-stats { display: flex; gap: 32px; margin-top: 56px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,.12); }
+    .hero-stat { text-align: center; }
+    .hero-stat-num { font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 900; color: var(--gold-light); display: block; }
+    .hero-stat-label { font-size: .78rem; color: rgba(255,255,255,.55); text-transform: uppercase; letter-spacing: .08em; }
+    .hero-visual { position: relative; animation: fadeInRight .9s ease both; }
+    @keyframes fadeInRight { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+    .hero-logo-display { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 1; max-width: 420px; margin: 0 auto; position: relative; }
+    .hero-logo-ring { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, var(--gold), var(--blue-light), var(--gold), var(--blue-light), var(--gold)); animation: spinRing 6s linear infinite; padding: 3px; }
+    @keyframes spinRing { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .hero-logo-ring-inner { width: 100%; height: 100%; border-radius: 50%; background: var(--navy-mid); }
+    .hero-logo-img { position: absolute; width: 72%; height: 72%; object-fit: contain; border-radius: 50%; animation: pulse 4s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+    .float-icon { position: absolute; width: 52px; height: 52px; background: rgba(255,255,255,.08); border: 1px solid rgba(232,160,32,.3); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: var(--gold-light); animation: floatIcon 4s ease-in-out infinite; backdrop-filter: blur(8px); }
+    .float-icon:nth-child(2) { top: 8%; right: 2%; animation-delay: 0s; }
+    .float-icon:nth-child(3) { bottom: 12%; left: 0%; animation-delay: 1s; }
+    .float-icon:nth-child(4) { top: 40%; left: -2%; animation-delay: 2s; }
+    .float-icon:nth-child(5) { bottom: 5%; right: 10%; animation-delay: 0.5s; }
+    @keyframes floatIcon { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-12px) rotate(5deg); } }
+
+    /* SECTIONS */
+    .section { padding: 100px 48px; }
+    .section-inner { max-width: 1280px; margin: 0 auto; }
+    .section-label { font-size: .75rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--gold); opacity: .3; max-width: 80px; }
+    .section-title { font-family: 'Outfit', sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: var(--gray-800); line-height: 1.15; margin-bottom: 18px; }
+    .section-title .accent { color: var(--blue); }
+    .section-subtitle { font-size: 1.05rem; color: var(--gray-600); line-height: 1.7; max-width: 620px; }
+
+    /* TICKER */
+    .ticker-wrap { background: linear-gradient(90deg, var(--gold), #f5bc4a, var(--gold)); overflow: hidden; padding: 14px 0; white-space: nowrap; }
+    .ticker-content { display: inline-block; animation: ticker 25s linear infinite; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: .88rem; color: var(--navy); letter-spacing: .06em; }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* CAROUSEL */
+    #carousel { background: var(--navy); overflow: hidden; padding: 0; }
+    .carousel-wrapper { position: relative; }
+    .carousel-track { display: flex; transition: transform .7s cubic-bezier(.4,0,.2,1); }
+    .carousel-slide { position: relative; min-width: 100%; height: 580px; overflow: hidden; flex-shrink: 0; }
+    .carousel-slide img { width: 100%; height: 100%; object-fit: cover; transition: transform 8s ease; }
+    .carousel-slide.active img { transform: scale(1.06); }
+    .carousel-overlay { position: absolute; inset: 0; background: linear-gradient(to right, rgba(13,27,62,.88) 30%, rgba(13,27,62,.3) 70%, transparent 100%); display: flex; align-items: center; padding: 64px; }
+    .carousel-caption { max-width: 560px; }
+    .carousel-tag { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-light); background: rgba(232,160,32,.18); border: 1px solid rgba(232,160,32,.35); display: inline-block; padding: 5px 14px; border-radius: 50px; margin-bottom: 16px; }
+    .carousel-title { font-family: 'Outfit', sans-serif; font-size: clamp(1.6rem, 3.5vw, 2.6rem); font-weight: 800; color: var(--white); margin-bottom: 14px; line-height: 1.2; }
+    .carousel-desc { font-size: .98rem; color: rgba(255,255,255,.78); line-height: 1.7; }
+    .carousel-controls { position: absolute; bottom: 36px; left: 64px; display: flex; align-items: center; gap: 16px; }
+    .carousel-btn { width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); color: var(--white); font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); backdrop-filter: blur(6px); }
+    .carousel-btn:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+    .carousel-dots { display: flex; gap: 8px; align-items: center; }
+    .carousel-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.35); cursor: pointer; transition: var(--transition); border: none; padding: 0; }
+    .carousel-dot.active { background: var(--gold); width: 24px; border-radius: 4px; }
+
+    /* SERVICES */
+    #servicios { background: var(--gray-50); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 28px; margin-top: 56px; }
+    .service-card { background: var(--white); border-radius: var(--radius); padding: 36px 28px; border: 1px solid var(--gray-200); transition: var(--transition); position: relative; overflow: hidden; }
+    .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--blue), var(--gold)); transform: scaleX(0); transform-origin: left; transition: var(--transition); }
+    .service-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon { width: 64px; height: 64px; border-radius: 16px; margin-bottom: 24px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; background: linear-gradient(135deg, var(--navy), var(--blue)); color: var(--gold-light); box-shadow: 0 6px 20px rgba(13,27,62,.25); }
+    .service-card:nth-child(2) .service-icon { background: linear-gradient(135deg, #0f4c25, #1a7a3d); }
+    .service-card:nth-child(3) .service-icon { background: linear-gradient(135deg, #5a2d82, #8b44c4); }
+    .service-card:nth-child(4) .service-icon { background: linear-gradient(135deg, #8b2500, #d94300); }
+    .service-card:nth-child(5) .service-icon { background: linear-gradient(135deg, #003d7a, #0070d4); }
+    .service-card:nth-child(6) .service-icon { background: linear-gradient(135deg, #3a5c00, #6aa000); }
+    .service-name { font-family: 'Outfit', sans-serif; font-size: 1.15rem; font-weight: 700; color: var(--gray-800); margin-bottom: 12px; }
+    .service-desc { font-size: .9rem; color: var(--gray-600); line-height: 1.65; }
+    .service-link { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; font-weight: 600; color: var(--blue); text-decoration: none; margin-top: 20px; transition: var(--transition); }
+    .service-link:hover { color: var(--gold); gap: 10px; }
+
+    /* CLIENTS */
+    #clientes { background: var(--white); }
+    .clients-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-top: 56px; }
+    .client-card { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 32px 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; transition: var(--transition); }
+    .client-card:hover { border-color: var(--gold); box-shadow: 0 8px 28px rgba(232,160,32,.15); transform: translateY(-4px); }
+    .client-icon { width: 72px; height: 72px; border-radius: 18px; background: linear-gradient(135deg, var(--navy), var(--blue)); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: var(--gold-light); box-shadow: var(--shadow-sm); }
+    .client-name { font-family: 'Outfit', sans-serif; font-size: 1rem; font-weight: 700; color: var(--gray-800); }
+    .client-desc { font-size: .82rem; color: var(--gray-600); line-height: 1.5; }
+
+    /* WHY US */
+    #nosotros { background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 60%, #0f2040 100%); position: relative; overflow: hidden; }
+    .why-inner { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .why-text .section-label { color: var(--gold-light); }
+    .why-text .section-subtitle { color: rgba(255,255,255,.68); }
+    .why-list { list-style: none; margin-top: 32px; display: flex; flex-direction: column; gap: 20px; }
+    .why-item { display: flex; align-items: flex-start; gap: 16px; }
+    .why-check { width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0; background: rgba(232,160,32,.2); border: 1px solid rgba(232,160,32,.4); display: flex; align-items: center; justify-content: center; color: var(--gold-light); font-size: .9rem; }
+    .why-item-text strong { display: block; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+    .why-item-text span { font-size: .88rem; color: rgba(255,255,255,.6); line-height: 1.5; }
+    .why-numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .num-card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: var(--radius); padding: 32px 24px; text-align: center; backdrop-filter: blur(8px); transition: var(--transition); }
+    .num-card:hover { background: rgba(255,255,255,.1); border-color: rgba(232,160,32,.4); }
+    .num-value { font-family: 'Outfit', sans-serif; font-size: 2.8rem; font-weight: 900; background: linear-gradient(135deg, var(--gold), var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .num-label { font-size: .82rem; color: rgba(255,255,255,.58); margin-top: 6px; line-height: 1.4; }
+
+    /* PROCESS */
+    #proceso { background: var(--gray-50); }
+    .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 64px; position: relative; }
+    .process-steps::before { content: ''; position: absolute; top: 36px; left: 10%; right: 10%; height: 2px; background: linear-gradient(90deg, var(--blue), var(--gold)); z-index: 0; }
+    .process-step { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 16px; position: relative; z-index: 1; }
+    .step-num { width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, var(--navy), var(--blue)); color: var(--white); font-family: 'Outfit', sans-serif; font-size: 1.4rem; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(13,27,62,.3); margin-bottom: 20px; border: 4px solid var(--gray-50); transition: var(--transition); }
+    .process-step:hover .step-num { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy); transform: scale(1.1); }
+    .step-title { font-family: 'Outfit', sans-serif; font-size: 1rem; font-weight: 700; color: var(--gray-800); margin-bottom: 8px; }
+    .step-desc { font-size: .84rem; color: var(--gray-600); line-height: 1.55; }
+
+    /* CONTACT */
+    #contacto { background: var(--white); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 56px; align-items: start; }
+    .contact-info { display: flex; flex-direction: column; gap: 28px; }
+    .contact-item { display: flex; align-items: flex-start; gap: 18px; padding: 24px; background: var(--gray-50); border-radius: var(--radius); border: 1px solid var(--gray-200); transition: var(--transition); }
+    .contact-item:hover { border-color: var(--gold); box-shadow: var(--shadow-sm); }
+    .contact-icon { width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0; background: linear-gradient(135deg, var(--navy), var(--blue)); display: flex; align-items: center; justify-content: center; color: var(--gold-light); font-size: 1.1rem; }
+    .contact-label { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--gray-600); }
+    .contact-value { font-size: 1rem; font-weight: 600; color: var(--gray-800); margin-top: 2px; }
+    .contact-form-wrap { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 40px; }
+    .contact-form-wrap h3 { font-family: 'Outfit', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--gray-800); margin-bottom: 28px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: .83rem; font-weight: 600; color: var(--gray-600); margin-bottom: 7px; }
+    .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px 16px; border-radius: 10px; border: 1px solid var(--gray-200); background: var(--white); font-family: 'Inter', sans-serif; font-size: .93rem; color: var(--gray-800); transition: var(--transition); outline: none; }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--blue-light); box-shadow: 0 0 0 3px rgba(37,87,199,.12); }
+    .form-group textarea { height: 120px; resize: vertical; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .btn-submit { width: 100%; padding: 14px; border-radius: 50px; background: linear-gradient(135deg, var(--blue), var(--blue-light)); color: var(--white); font-family: 'Outfit', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: .04em; border: none; cursor: pointer; transition: var(--transition); box-shadow: 0 6px 24px rgba(26,58,138,.3); }
+    .btn-submit:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(26,58,138,.45); }
+
+    /* FOOTER */
+    footer { background: var(--navy); border-top: 1px solid rgba(255,255,255,.08); padding: 64px 48px 32px; }
+    .footer-inner { max-width: 1280px; margin: 0 auto; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .footer-brand img { height: 56px; width: auto; object-fit: contain; margin-bottom: 16px; }
+    .footer-brand-name { font-family: 'Outfit', sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--white); margin-bottom: 12px; }
+    .footer-brand p { font-size: .87rem; color: rgba(255,255,255,.5); line-height: 1.65; }
+    .footer-socials { display: flex; gap: 12px; margin-top: 20px; }
+    .footer-social { width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.6); font-size: .95rem; text-decoration: none; transition: var(--transition); }
+    .footer-social:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+    .footer-col h4 { font-family: 'Outfit', sans-serif; font-size: .9rem; font-weight: 700; color: var(--white); margin-bottom: 20px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+    .footer-col ul li a { font-size: .85rem; color: rgba(255,255,255,.5); text-decoration: none; transition: var(--transition); }
+    .footer-col ul li a:hover { color: var(--gold-light); padding-left: 4px; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 28px; flex-wrap: wrap; gap: 12px; }
+    .footer-copy { font-size: .82rem; color: rgba(255,255,255,.35); }
+    .footer-legal { display: flex; gap: 24px; }
+    .footer-legal a { font-size: .82rem; color: rgba(255,255,255,.35); text-decoration: none; transition: var(--transition); }
+    .footer-legal a:hover { color: var(--gold-light); }
+
+    /* ANIMATIONS */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* BACK TO TOP */
+    #backToTop { position: fixed; bottom: 32px; right: 32px; z-index: 999; width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy); border: none; cursor: pointer; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(232,160,32,.4); transition: var(--transition); opacity: 0; transform: scale(0); }
+    #backToTop.show { opacity: 1; transform: scale(1); }
+    #backToTop:hover { transform: scale(1.1) translateY(-4px); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .hero-content { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+      .hero-visual { order: -1; }
+      .hero-logo-display { max-width: 280px; }
+      .hero-desc { margin: 0 auto 40px; }
+      .hero-buttons { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .why-inner { grid-template-columns: 1fr; gap: 48px; }
+      .process-steps { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .process-steps::before { display: none; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .section { padding: 72px 24px; }
+      #navbar { padding: 0 24px; }
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 74px; left: 0; right: 0; background: var(--navy); padding: 16px 24px 24px; border-bottom: 1px solid rgba(255,255,255,.1); }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .hero-content { padding: 100px 24px 60px; }
+      .carousel-overlay { padding: 36px; }
+      .carousel-controls { left: 36px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .process-steps { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .form-row { grid-template-columns: 1fr; }
+      .why-numbers { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <img src="images/logo.png" alt="EFECTO JLNS S.A. Logo" />
+        <div class="nav-logo-text">
+          <span class="nav-logo-name">EFECTO JLNS S.A.</span>
+          <span class="nav-logo-tagline">Suministros Institucionales</span>
+        </div>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#clientes">Clientes</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#proceso">Proceso</a></li>
+        <li><a href="#contacto" class="nav-cta">Contáctanos</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge"><i class="fas fa-star"></i> Líder en Suministros Institucionales</div>
+        <h1 class="hero-title">Tu mejor aliado en<br /><span class="highlight">suministros</span> para<br />cada institución</h1>
+        <p class="hero-desc">Cubrimos todas las necesidades de suministros para instituciones públicas y privadas. Oficina, alimentos, logística y más — para colegios, alcaldías, entes de gobierno y empresas.</p>
+        <div class="hero-buttons">
+          <a href="#servicios" class="btn-primary"><i class="fas fa-boxes-stacked"></i> Ver Servicios</a>
+          <a href="#contacto" class="btn-secondary"><i class="fas fa-phone"></i> Solicitar Cotización</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><span class="hero-stat-num" data-count="500">0</span><span class="hero-stat-label">Clientes Activos</span></div>
+          <div class="hero-stat"><span class="hero-stat-num" data-count="10">0</span><span class="hero-stat-label">Años de Exp.</span></div>
+          <div class="hero-stat"><span class="hero-stat-num" data-count="98">0</span><span class="hero-stat-label">% Satisfacción</span></div>
+          <div class="hero-stat"><span class="hero-stat-num" data-count="50">0</span><span class="hero-stat-label">Municipios</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-logo-display">
+          <div class="hero-logo-ring"><div class="hero-logo-ring-inner"></div></div>
+          <div class="float-icon"><i class="fas fa-box-open"></i></div>
+          <div class="float-icon"><i class="fas fa-truck-fast"></i></div>
+          <div class="float-icon"><i class="fas fa-utensils"></i></div>
+          <div class="float-icon"><i class="fas fa-landmark"></i></div>
+          <img src="images/logo.png" class="hero-logo-img" alt="EFECTO JLNS" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker-content">
+      &nbsp;&nbsp;&nbsp;📦 SUMINISTROS DE OFICINA &nbsp;•&nbsp; 🍎 ALIMENTOS INSTITUCIONALES &nbsp;•&nbsp; 🚚 LOGÍSTICA INTEGRAL &nbsp;•&nbsp; 🏫 COLEGIOS Y ESCUELAS &nbsp;•&nbsp; 🏛️ ALCALDÍAS &nbsp;•&nbsp; 🏢 ENTES GUBERNAMENTALES &nbsp;•&nbsp; 🏭 SECTOR EMPRESARIAL &nbsp;•&nbsp; ✅ CALIDAD GARANTIZADA &nbsp;•&nbsp; 📦 SUMINISTROS DE OFICINA &nbsp;•&nbsp; 🍎 ALIMENTOS INSTITUCIONALES &nbsp;•&nbsp; 🚚 LOGÍSTICA INTEGRAL &nbsp;•&nbsp; 🏫 COLEGIOS Y ESCUELAS &nbsp;•&nbsp; 🏛️ ALCALDÍAS &nbsp;•&nbsp; 🏢 ENTES GUBERNAMENTALES &nbsp;•&nbsp; 🏭 SECTOR EMPRESARIAL &nbsp;•&nbsp; ✅ CALIDAD GARANTIZADA &nbsp;&nbsp;&nbsp;
+    </div>
+  </div>
+
+  <!-- CAROUSEL -->
+  <section id="carousel">
+    <div class="carousel-wrapper">
+      <div class="carousel-track" id="carouselTrack">
+        <div class="carousel-slide active">
+          <img src="images/slide1.png" alt="Suministros de Oficina" />
+          <div class="carousel-overlay">
+            <div class="carousel-caption">
+              <span class="carousel-tag">✏️ Suministros de Oficina</span>
+              <h2 class="carousel-title">Todo lo que tu oficina necesita, en un solo lugar</h2>
+              <p class="carousel-desc">Papelería, equipos, mobiliario y materiales de oficina para instituciones de todos los tamaños. Stock permanente y entregas a tiempo.</p>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-slide">
+          <img src="images/slide2.png" alt="Suministros de Alimentos" />
+          <div class="carousel-overlay">
+            <div class="carousel-caption">
+              <span class="carousel-tag">🍎 Suministros Alimenticios</span>
+              <h2 class="carousel-title">Nutrición de calidad para colegios y comedores</h2>
+              <p class="carousel-desc">Proveemos alimentos frescos, procesados y complementos nutricionales para comedores escolares e institucionales con los más altos estándares.</p>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-slide">
+          <img src="images/slide3.png" alt="Entidades Gubernamentales" />
+          <div class="carousel-overlay">
+            <div class="carousel-caption">
+              <span class="carousel-tag">🏛️ Gobierno &amp; Alcaldías</span>
+              <h2 class="carousel-title">Proveedores certificados del sector público</h2>
+              <p class="carousel-desc">Trabajamos con alcaldías, gobernaciones y entes del Estado, cumpliendo todos los procesos de contratación pública con transparencia y eficiencia.</p>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-slide">
+          <img src="images/slide4.png" alt="Suministros Escolares" />
+          <div class="carousel-overlay">
+            <div class="carousel-caption">
+              <span class="carousel-tag">🏫 Sector Educativo</span>
+              <h2 class="carousel-title">Equipando el futuro de la educación</h2>
+              <p class="carousel-desc">Kits escolares, materiales didácticos, útiles y más para colegios públicos y privados. Contribuimos al aprendizaje de miles de estudiantes.</p>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-slide">
+          <img src="images/slide5.png" alt="Logística y Distribución" />
+          <div class="carousel-overlay">
+            <div class="carousel-caption">
+              <span class="carousel-tag">🚚 Logística &amp; Distribución</span>
+              <h2 class="carousel-title">Flota de distribución a nivel nacional</h2>
+              <p class="carousel-desc">Nuestra red logística garantiza la entrega oportuna en todo el territorio, con seguimiento en tiempo real y compromiso de cumplimiento.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-controls">
+        <button class="carousel-btn" id="prevBtn" aria-label="Anterior"><i class="fas fa-chevron-left"></i></button>
+        <div class="carousel-dots" id="carouselDots"></div>
+        <button class="carousel-btn" id="nextBtn" aria-label="Siguiente"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="servicios" class="section">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-label"><i class="fas fa-grid-2"></i> Nuestros Servicios</div>
+        <h2 class="section-title">Soluciones completas para cada <span class="accent">sector</span></h2>
+        <p class="section-subtitle">Ofrecemos un portafolio integral de suministros y servicios diseñados para cubrir las necesidades específicas de cada tipo de institución.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon"><i class="fas fa-file-lines"></i></div>
+          <h3 class="service-name">Suministros de Oficina</h3>
+          <p class="service-desc">Papelería, cartuchos de tinta, equipos de impresión, mobiliario, archivos y todo lo necesario para el funcionamiento diario de su oficina.</p>
+          <a href="#contacto" class="service-link">Solicitar <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon"><i class="fas fa-apple-whole"></i></div>
+          <h3 class="service-name">Suministros Alimenticios</h3>
+          <p class="service-desc">Alimentos frescos, no perecederos, productos de despensa y complementos nutricionales para comedores escolares, hospitales e instituciones.</p>
+          <a href="#contacto" class="service-link">Solicitar <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon"><i class="fas fa-truck-fast"></i></div>
+          <h3 class="service-name">Logística Integral</h3>
+          <p class="service-desc">Servicio de distribución y entrega con flota propia, cobertura nacional, seguimiento de pedidos y gestión completa de la cadena de suministro.</p>
+          <a href="#contacto" class="service-link">Solicitar <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon"><i class="fas fa-school"></i></div>
+          <h3 class="service-name">Suministros Escolares</h3>
+          <p class="service-desc">Kits de útiles escolares, uniformes, libros de texto, materiales didácticos y equipamiento para laboratorios y aulas de clase.</p>
+          <a href="#contacto" class="service-link">Solicitar <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon"><i class="fas fa-landmark"></i></div>
+          <h3 class="service-name">Sector Gubernamental</h3>
+          <p class="service-desc">Proveemos a alcaldías, gobernaciones y entes del Estado bajo procesos de contratación pública, garantizando transparencia y cumplimiento legal.</p>
+          <a href="#contacto" class="service-link">Solicitar <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon"><i class="fas fa-building"></i></div>
+          <h3 class="service-name">Sector Empresarial</h3>
+          <p class="service-desc">Planes personalizados de suministro para empresas privadas, con contratos marco, facturación mensual y atención comercial dedicada.</p>
+          <a href="#contacto" class="service-link">Solicitar <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTS -->
+  <section id="clientes" class="section" style="background: var(--white);">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-label"><i class="fas fa-users"></i> Nuestros Clientes</div>
+        <h2 class="section-title">Sectores que <span class="accent">atendemos</span></h2>
+        <p class="section-subtitle">Servimos a una amplia variedad de instituciones públicas y privadas, adaptando nuestras soluciones a las necesidades únicas de cada sector.</p>
+      </div>
+      <div class="clients-grid">
+        <div class="client-card reveal">
+          <div class="client-icon"><i class="fas fa-school"></i></div>
+          <div class="client-name">Colegios y Escuelas</div>
+          <p class="client-desc">Instituciones educativas públicas y privadas de todos los niveles académicos.</p>
+        </div>
+        <div class="client-card reveal">
+          <div class="client-icon"><i class="fas fa-city"></i></div>
+          <div class="client-name">Alcaldías</div>
+          <p class="client-desc">Administraciones municipales y oficinas de gobierno local en todo el país.</p>
+        </div>
+        <div class="client-card reveal">
+          <div class="client-icon"><i class="fas fa-landmark-dome"></i></div>
+          <div class="client-name">Entes del Gobierno</div>
+          <p class="client-desc">Ministerios, gobernaciones, institutos y dependencias gubernamentales.</p>
+        </div>
+        <div class="client-card reveal">
+          <div class="client-icon"><i class="fas fa-hospital"></i></div>
+          <div class="client-name">Sector Salud</div>
+          <p class="client-desc">Hospitales, clínicas y centros de salud públicos y privados.</p>
+        </div>
+        <div class="client-card reveal">
+          <div class="client-icon"><i class="fas fa-industry"></i></div>
+          <div class="client-name">Empresas Privadas</div>
+          <p class="client-desc">Corporaciones, pymes y negocios del sector privado en múltiples industrias.</p>
+        </div>
+        <div class="client-card reveal">
+          <div class="client-icon"><i class="fas fa-handshake"></i></div>
+          <div class="client-name">ONGs e Institutos</div>
+          <p class="client-desc">Organizaciones sin fines de lucro, fundaciones e institutos de formación.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="nosotros" class="section" style="background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 60%, #0f2040 100%); position:relative; overflow:hidden;">
+    <div class="hero-grid" style="position:absolute;inset:0;opacity:.5;"></div>
+    <div class="section-inner">
+      <div class="why-inner">
+        <div class="why-text">
+          <div class="section-label" style="color:var(--gold-light);"><i class="fas fa-shield-halved"></i> ¿Por qué elegirnos?</div>
+          <h2 class="section-title" style="color:var(--white);">Compromiso, calidad y <span style="color:var(--gold-light)">confianza</span></h2>
+          <p class="section-subtitle" style="color:rgba(255,255,255,.68);">EFECTO JLNS S.A. se distingue por la excelencia en cada entrega y el trato personalizado a cada institución que confía en nosotros.</p>
+          <ul class="why-list">
+            <li class="why-item">
+              <div class="why-check"><i class="fas fa-check"></i></div>
+              <div class="why-item-text"><strong>Amplio portafolio de productos</strong><span>Más de 5.000 referencias disponibles en inventario permanente para entrega inmediata.</span></div>
+            </li>
+            <li class="why-item">
+              <div class="why-check"><i class="fas fa-check"></i></div>
+              <div class="why-item-text"><strong>Cumplimiento normativo</strong><span>Operamos bajo todas las regulaciones de contratación pública y privada del país.</span></div>
+            </li>
+            <li class="why-item">
+              <div class="why-check"><i class="fas fa-check"></i></div>
+              <div class="why-item-text"><strong>Precios competitivos</strong><span>Tarifas justas con contratos marco y descuentos por volumen para instituciones.</span></div>
+            </li>
+            <li class="why-item">
+              <div class="why-check"><i class="fas fa-check"></i></div>
+              <div class="why-item-text"><strong>Soporte y seguimiento 24/7</strong><span>Equipo dedicado de atención al cliente y seguimiento en tiempo real de sus pedidos.</span></div>
+            </li>
+          </ul>
+        </div>
+        <div class="why-numbers reveal">
+          <div class="num-card"><div class="num-value">500+</div><div class="num-label">Clientes satisfechos en todo el país</div></div>
+          <div class="num-card"><div class="num-value">5K+</div><div class="num-label">Productos en catálogo disponible</div></div>
+          <div class="num-card"><div class="num-value">10</div><div class="num-label">Años de experiencia en el sector</div></div>
+          <div class="num-card"><div class="num-value">98%</div><div class="num-label">Índice de satisfacción al cliente</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="proceso" class="section">
+    <div class="section-inner">
+      <div class="reveal" style="text-align:center;">
+        <div class="section-label" style="justify-content:center;"><i class="fas fa-route"></i> Cómo Trabajamos</div>
+        <h2 class="section-title">Nuestro proceso de <span class="accent">suministro</span></h2>
+        <p class="section-subtitle" style="margin:0 auto;">Simple, transparente y eficiente — desde la solicitud hasta la entrega en tu institución.</p>
+      </div>
+      <div class="process-steps">
+        <div class="process-step reveal">
+          <div class="step-num">01</div>
+          <h3 class="step-title">Solicitud</h3>
+          <p class="step-desc">Recibimos tu requerimiento por cualquier canal: teléfono, email o formulario web con detalle de productos necesarios.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num">02</div>
+          <h3 class="step-title">Cotización</h3>
+          <p class="step-desc">Elaboramos una propuesta detallada con precios, tiempos de entrega y condiciones adaptadas a tu institución.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num">03</div>
+          <h3 class="step-title">Preparación</h3>
+          <p class="step-desc">Nuestro equipo alista el pedido en bodega verificando calidad y cantidad de cada producto incluido.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num">04</div>
+          <h3 class="step-title">Entrega</h3>
+          <p class="step-desc">Despacho con nuestra flota propia, con seguimiento en tiempo real hasta la puerta de tu institución.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contacto" class="section" style="background: var(--gray-50);">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-label"><i class="fas fa-envelope"></i> Contáctanos</div>
+        <h2 class="section-title">¿Listo para optimizar tus <span class="accent">suministros</span>?</h2>
+        <p class="section-subtitle">Escríbenos o llámanos. Nuestro equipo de asesores está listo para ayudarte a encontrar la solución perfecta para tu institución.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+            <div><div class="contact-label">Teléfono</div><div class="contact-value">+57 300 000 0000</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div><div class="contact-label">Correo Electrónico</div><div class="contact-value">info@efectojlns.com</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+            <div><div class="contact-label">WhatsApp</div><div class="contact-value">+57 310 000 0000</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
+            <div><div class="contact-label">Dirección</div><div class="contact-value">Av. Principal, Sede Central — Colombia</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-clock"></i></div>
+            <div><div class="contact-label">Horario de Atención</div><div class="contact-value">Lun–Vie: 7:00 a.m. – 5:00 p.m.</div></div>
+          </div>
+        </div>
+        <div class="contact-form-wrap reveal">
+          <h3>Solicita una Cotización</h3>
+          <form id="contactForm" onsubmit="handleSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nombre">Nombre completo</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
+              </div>
+              <div class="form-group">
+                <label for="cargo">Cargo / Institución</label>
+                <input type="text" id="cargo" name="cargo" placeholder="Ej: Rector, Alcalde..." />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Correo electrónico</label>
+                <input type="email" id="email" name="email" placeholder="correo@institucion.com" required />
+              </div>
+              <div class="form-group">
+                <label for="telefono">Teléfono</label>
+                <input type="tel" id="telefono" name="telefono" placeholder="+57 300..." />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="sector">Sector</label>
+              <select id="sector" name="sector">
+                <option value="">Selecciona tu sector...</option>
+                <option>Colegio / Institución Educativa</option>
+                <option>Alcaldía / Gobierno Municipal</option>
+                <option>Ente Gubernamental</option>
+                <option>Hospital / Salud</option>
+                <option>Empresa Privada</option>
+                <option>ONG / Fundación</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="mensaje">Descripción de requerimiento</label>
+              <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos qué suministros necesitas, cantidades aproximadas y frecuencia de pedido..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit" id="submitBtn">
+              <i class="fas fa-paper-plane"></i> &nbsp;Enviar Solicitud
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="images/logo.png" alt="EFECTO JLNS Logo" />
+          <div class="footer-brand-name">EFECTO JLNS S.A.</div>
+          <p>Cubrimos todas las necesidades de suministros para instituciones públicas y privadas. Tu aliado estratégico en suministros institucionales.</p>
+          <div class="footer-socials">
+            <a href="#" class="footer-social" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="footer-social" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="footer-social" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="footer-social" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Servicios</h4>
+          <ul>
+            <li><a href="#servicios">Suministros de Oficina</a></li>
+            <li><a href="#servicios">Suministros Alimenticios</a></li>
+            <li><a href="#servicios">Logística Integral</a></li>
+            <li><a href="#servicios">Sector Educativo</a></li>
+            <li><a href="#servicios">Sector Gubernamental</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Sectores</h4>
+          <ul>
+            <li><a href="#clientes">Colegios</a></li>
+            <li><a href="#clientes">Alcaldías</a></li>
+            <li><a href="#clientes">Gobierno</a></li>
+            <li><a href="#clientes">Salud</a></li>
+            <li><a href="#clientes">Empresas</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Empresa</h4>
+          <ul>
+            <li><a href="#nosotros">Quiénes Somos</a></li>
+            <li><a href="#proceso">Cómo Trabajamos</a></li>
+            <li><a href="#contacto">Contáctanos</a></li>
+            <li><a href="#contacto">Cotizaciones</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 EFECTO JLNS S.A. Todos los derechos reservados.</p>
+        <div class="footer-legal">
+          <a href="#">Política de Privacidad</a>
+          <a href="#">Términos de Uso</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button id="backToTop" aria-label="Volver arriba"><i class="fas fa-chevron-up"></i></button>
+
+  <script>
+    /* NAV SCROLL */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.style.background = window.scrollY > 60 ? 'rgba(13,27,62,.98)' : 'rgba(13,27,62,.92)';
+    });
+
+    /* HAMBURGER */
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    /* CAROUSEL */
+    const track = document.getElementById('carouselTrack');
+    const slides = track.querySelectorAll('.carousel-slide');
+    const dotsContainer = document.getElementById('carouselDots');
+    let current = 0;
+    let autoInterval;
+    slides.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', 'Diapositiva ' + (i + 1));
+      dot.addEventListener('click', () => goTo(i));
+      dotsContainer.appendChild(dot);
+    });
+    function goTo(idx) {
+      slides[current].classList.remove('active');
+      dotsContainer.children[current].classList.remove('active');
+      current = (idx + slides.length) % slides.length;
+      track.style.transform = 'translateX(-' + (current * 100) + '%)';
+      slides[current].classList.add('active');
+      dotsContainer.children[current].classList.add('active');
+    }
+    document.getElementById('nextBtn').addEventListener('click', () => { goTo(current + 1); resetAuto(); });
+    document.getElementById('prevBtn').addEventListener('click', () => { goTo(current - 1); resetAuto(); });
+    function startAuto() { autoInterval = setInterval(() => goTo(current + 1), 5000); }
+    function resetAuto() { clearInterval(autoInterval); startAuto(); }
+    startAuto();
+    let touchStartX = 0;
+    track.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    track.addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 40) { goTo(diff > 0 ? current + 1 : current - 1); resetAuto(); }
+    });
+
+    /* COUNTER */
+    function animateCount(el, target) {
+      let count = 0;
+      const step = Math.ceil(target / 60);
+      const timer = setInterval(() => {
+        count = Math.min(count + step, target);
+        el.textContent = count;
+        if (count >= target) clearInterval(timer);
+      }, 28);
+    }
+    let countersStarted = false;
+    function startCounters() {
+      if (countersStarted) return;
+      countersStarted = true;
+      document.querySelectorAll('[data-count]').forEach(el => animateCount(el, parseInt(el.dataset.count)));
+    }
+
+    /* SCROLL REVEAL */
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObs.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    const heroStats = document.querySelector('.hero-stats');
+    if (heroStats) {
+      new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) startCounters();
+      }, { threshold: .5 }).observe(heroStats);
+    }
+
+    /* BACK TO TOP */
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => backToTop.classList.toggle('show', window.scrollY > 400));
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    /* FORM */
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.innerHTML = '<i class="fas fa-circle-check"></i> &nbsp;Mensaje Enviado!';
+      btn.style.background = 'linear-gradient(135deg, #1a7a3d, #2da554)';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.innerHTML = '<i class="fas fa-paper-plane"></i> &nbsp;Enviar Solicitud';
+        btn.style.background = '';
+        btn.disabled = false;
+        e.target.reset();
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
